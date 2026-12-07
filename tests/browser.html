@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>视频加载验证</title>
+<style>body{font:16px system-ui;margin:24px}iframe{width:960px;height:600px;border:1px solid #ccc}pre{white-space:pre-wrap}.pass{color:green}</style>
+<h1>视频加载验证</h1><button id="run">运行浏览器检查</button><pre id="results">准备就绪</pre><iframe id="game" src="../index.html"></iframe>
+<script>
+const frame=document.querySelector('iframe'), output=document.querySelector('pre');
+const results=[];function check(value,message){if(!value)throw Error(message);results.push('PASS '+message);output.textContent=results.join('\n')}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn,timeout=20000){const start=Date.now();while(!fn()){if(Date.now()-start>timeout)throw Error('等待超时');await pause(100)}}
+document.querySelector('button').onclick=async()=>{document.querySelector('button').disabled=true;try{
+ const w=frame.contentWindow,read=code=>w.eval(code);
+ const sequence=read('storyVideoSequence');
+ check(sequence.length===12,'开场、三圈剧情与片尾共 12 段顺序');
+ check(decodeURIComponent(sequence[4]).includes('最后 重新回到第一格')&&decodeURIComponent(sequence[5]).includes('第二圈')&&decodeURIComponent(sequence[8]).includes('第三圈')&&decodeURIComponent(sequence[11]).includes('大结尾'),'跨圈和片尾顺序正确');
+ const original=read('storyVideo');original.muted=true;await original.play();
+ await until(()=>original.currentTime>0);check(true,'当前视频实际解码并播放');
+ await until(()=>read('storyVideoPreloader.pending')?.video.readyState>=3);
+ const pending=read('storyVideoPreloader.pending');
+ check(pending.source===sequence[1]&&!pending.video.isConnected&&pending.video.hidden,'下一段在脱离页面的隐藏节点中加载');
+ const warmed=pending.video;const actualLoad=warmed.load;let loads=0;warmed.load=function(){loads++;return actualLoad.call(this)};
+ original.playbackRate=8;
+ await until(()=>read('storyVideo')===warmed,15000);
+ check(loads===0&&warmed.getAttribute('src')===sequence[1],'切换直接复用已缓冲节点，无重新 load 或设置 src');
+ warmed.muted=true;await warmed.play();await until(()=>warmed.currentTime>0);
+ check(true,'预加载视频交接后能继续实际播放');
+ const before=read('storyVideoStatus.hidden');original.dispatchEvent(new Event('error'));
+ check(read('storyVideoStatus.hidden')===before,'旧播放器的异步错误不会影响新播放器');
+ await until(()=>read('storyVideoPreloader.pending'));
+ const next=read('storyVideoPreloader.pending');check(next.source===sequence[2],'交接后只准备下一段剧情');
+ const seekCheck=new Promise(resolve=>warmed.addEventListener('seeking',()=>resolve(read('storyVideoPreloader.pending')===null),{once:true}));
+ warmed.currentTime=10;check(await seekCheck,'拖动进度时停止后台预加载，优先当前播放');
+ check(!read('storyVideoStatus.textContent').includes('缓冲'),'没有新增可见缓冲提示');
+ const savedSource=read('activeStoryVideo.source');
+ read('rewind = { live: { ...state } }; activeStoryVideo.source = storyMediaUrl(homeVideos[state.lap][0]); preloadNextStoryVideo()');
+ check(read('storyVideoPreloader.pending')===null,'回看圈尾不会预加载无用的下一圈剧情');
+ read('activeStoryVideo.source = '+JSON.stringify(savedSource)+'; preloadNextStoryVideo()');
+ read('endRewind()');
+ check(read('storyVideoPreloader.pending')===null,'退出回看清理后台预加载');
+ const files=await (await fetch('../docs/video-container-report.json')).json();
+ for(const item of files.filter(x=>x.index_moved)){
+   const v=document.createElement('video');v.preload='metadata';v.muted=true;v.src='../'+item.path;
+   await new Promise((resolve,reject)=>{v.onloadedmetadata=resolve;v.onerror=()=>reject(Error('视频无法读取：'+item.path));setTimeout(()=>reject(Error('元数据超时：'+item.path+' ready='+v.readyState+' network='+v.networkState+' error='+v.error?.code)),15000);v.load()});
+   check(Number.isFinite(v.duration)&&v.duration>0&&v.videoWidth>0,'前置索引后浏览器可读取视频：'+item.path);
+   v.removeAttribute('src');v.load();
+ }
+ output.className='pass';results.push('全部检查通过');output.textContent=results.join('\n');
+
+}catch(error){results.push('FAIL '+error.stack);output.textContent=results.join('\n')}};
+</script>

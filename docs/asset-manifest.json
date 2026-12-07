@@ -69,7 +69,9 @@
     "path": "assets/shop/huanyu-tv-demo.mp4",
     "mime": "video/mp4",
     "bytes": 6225740,
-    "sha256": "f03da8724a2e084135f0473d0f17c5231e4d09e81a378c321e79753004401561"
+    "sha256": "7d2b670d8c12ce10250c3c3ec950aedeea94fbed3b89ea2b389da3010212dd6d",
+    "source_sha256": "f03da8724a2e084135f0473d0f17c5231e4d09e81a378c321e79753004401561",
+    "container_index": "front"
   },
   {
     "path": "assets/shop/chunlei-radio.png",
@@ -81,7 +83,9 @@
     "path": "assets/shop/chunlei-radio-demo.mp4",
     "mime": "video/mp4",
     "bytes": 3372014,
-    "sha256": "378eda0783a0d8791e2457b417b71b11f734539dd4eb8e42df70d2665d923e57"
+    "sha256": "0677d9231cf6535b0028df9a2d6e6896c71944c1f0bc5b24d6be62c102dd0361",
+    "source_sha256": "378eda0783a0d8791e2457b417b71b11f734539dd4eb8e42df70d2665d923e57",
+    "container_index": "front"
   },
   {
     "path": "assets/shop/tcl-fridge.png",

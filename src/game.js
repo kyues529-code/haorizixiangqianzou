@@ -375,7 +375,8 @@ const adExit = document.querySelector("#ad-exit");
 const adProgress = document.querySelector("#shop-ad-progress");
 const adStatus = document.querySelector("#shop-ad-status");
 const homeVideoDialog = document.querySelector("#home-video");
-const storyVideo = document.querySelector("#story-video-player");
+let storyVideo = document.querySelector("#story-video-player");
+const storyVideoPreloader = new SilentVideoPreloader(() => storyVideo.cloneNode(false));
 const storyVideoStatus = document.querySelector("#story-video-status");
 const storyVideoProgress = document.querySelector("#story-video-progress");
 const storyCompletion = document.querySelector("#story-completion");
@@ -548,6 +549,16 @@ const homeVideos = [
   { opening: "第三圈 “家”格/1.mp4", 7: "第三圈 “家”格/2.mp4", 0: "第三圈 “家”格/重新回到第一格.mp4" },
 ];
 const endingVideo = "三圈完全结束之后/大结尾.mp4";
+const storyVideoSequence = [
+  openingVideo,
+  ...homeVideos.flatMap(lap => [
+    storyMediaUrl(lap.opening),
+    ...Object.keys(lap).filter(key => /^\d+$/.test(key) && key !== "0")
+      .sort((a, b) => Number(a) - Number(b)).map(key => storyMediaUrl(lap[key])),
+    storyMediaUrl(lap[0]),
+  ]),
+  storyMediaUrl(endingVideo),
+];
 
 function storyMediaUrl(path) {
   return (storyMediaRoot + path).split("/").map(encodeURIComponent).join("/");
@@ -972,6 +983,7 @@ async function startRewind(lap) {
 
 function endRewind(completed = false) {
   if (!rewind) return;
+  storyVideoPreloader.cancel();
   const live = rewind.live;
   if (completed) live.journal[state.lap] = state.journal[state.lap];
   Object.assign(state, live);
@@ -1129,6 +1141,19 @@ function closeAd(session) {
 
 function showStoryVideo(source, { title, showCompletion = false }) {
   return new Promise(resolve => {
+    const warmedVideo = storyVideoPreloader.take(source);
+    if (warmedVideo) {
+      const previousVideo = storyVideo;
+      storyVideo = warmedVideo;
+      bindStoryVideoEvents(storyVideo);
+      previousVideo.replaceWith(storyVideo);
+      previousVideo.pause();
+      previousVideo.removeAttribute("src");
+      previousVideo.load();
+    } else {
+      storyVideo.preload = "auto";
+      storyVideo.src = source;
+    }
     activeStoryVideo = { source, showCompletion, resolve };
     homeVideoDialog.setAttribute("aria-label", title);
     storyVideo.hidden = false;
@@ -1137,7 +1162,6 @@ function showStoryVideo(source, { title, showCompletion = false }) {
     storyCompletion.hidden = true;
     homeVideoDialog.showModal();
     syncMusic();
-    storyVideo.src = source;
     playStoryVideo();
   });
 }
@@ -1182,9 +1206,6 @@ function updateStoryVideoProgress() {
   storyVideoProgress.value = String(currentTime);
 }
 
-for (const event of ["loadedmetadata", "durationchange", "timeupdate"]) {
-  storyVideo.addEventListener(event, updateStoryVideoProgress);
-}
 storyVideoProgress.addEventListener("input", () => {
   if (!storyVideoProgress.hidden) storyVideo.currentTime = storyVideoProgress.valueAsNumber;
 });
@@ -1197,28 +1218,50 @@ homeVideoDialog.addEventListener("keydown", event => {
   playStoryVideo();
 });
 storyRestart.addEventListener("click", () => window.location.reload());
-storyVideo.addEventListener("contextmenu", event => event.preventDefault());
-storyVideo.addEventListener("playing", () => {
-  storyVideoStatus.hidden = true;
-});
-storyVideo.addEventListener("ended", () => {
-  if (!activeStoryVideo || !storyVideo.ended || !homeVideoDialog.open) return;
-  if (!activeStoryVideo.showCompletion) {
-    homeVideoDialog.close();
-    return;
+function preloadNextStoryVideo() {
+  const source = activeStoryVideo?.source;
+  if (!source) return;
+  const index = storyVideoSequence.indexOf(source);
+  const rewindEnding = rewind && source === storyMediaUrl(homeVideos[state.lap][0]);
+  const next = index < 0 || rewindEnding ? null : storyVideoSequence[index + 1];
+  storyVideoPreloader.update(next, storyVideo);
+}
+
+function bindStoryVideoEvents(video) {
+  const on = (name, listener) => video.addEventListener(name, event => {
+    if (video === storyVideo) listener(event);
+  });
+  for (const event of ["loadedmetadata", "durationchange", "timeupdate"]) {
+    on(event, updateStoryVideoProgress);
   }
-  storyVideo.hidden = true;
-  storyVideoStatus.hidden = true;
-  storyVideoProgress.hidden = true;
-  homeVideoDialog.setAttribute("aria-label", "体验结束");
-  storyCompletion.hidden = false;
-  storyRestart.focus({ preventScroll: true });
-});
-storyVideo.addEventListener("error", () => {
-  if (!activeStoryVideo?.source || !homeVideoDialog.open) return;
-  storyVideoProgress.hidden = true;
-  showStoryVideoStatus("视频暂时无法加载，轻触画面重试");
-});
+  for (const event of ["timeupdate", "progress"]) on(event, preloadNextStoryVideo);
+  for (const event of ["waiting", "seeking"]) on(event, () => storyVideoPreloader.cancel());
+  on("contextmenu", event => event.preventDefault());
+  on("playing", () => {
+    storyVideoStatus.hidden = true;
+    preloadNextStoryVideo();
+  });
+  on("ended", () => {
+    if (!activeStoryVideo || !storyVideo.ended || !homeVideoDialog.open) return;
+    if (!activeStoryVideo.showCompletion) {
+      homeVideoDialog.close();
+      return;
+    }
+    storyVideo.hidden = true;
+    storyVideoStatus.hidden = true;
+    storyVideoProgress.hidden = true;
+    homeVideoDialog.setAttribute("aria-label", "体验结束");
+    storyCompletion.hidden = false;
+    storyRestart.focus({ preventScroll: true });
+  });
+  on("error", () => {
+    if (!activeStoryVideo?.source || !homeVideoDialog.open) return;
+    storyVideoProgress.hidden = true;
+    showStoryVideoStatus("视频暂时无法加载，轻触画面重试");
+  });
+}
+bindStoryVideoEvents(storyVideo);
+
 homeVideoDialog.addEventListener("cancel", event => {
   if (activeStoryVideo?.source) event.preventDefault();
 });
@@ -1300,6 +1343,7 @@ function shopAdPath(item) {
 }
 
 function startAd(item, replay, invoker) {
+  storyVideoPreloader.cancel();
   activeAd?.events.abort();
   const video = document.createElement("video");
   const events = new AbortController();

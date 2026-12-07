@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="沿着家电棋盘走过1984年、1999年与2012年的客厅。">
+  <title>好日子往前走</title>
+  <link rel="icon" href="assets/icons/home.png">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="opening-story">
+  <header class="header">
+    <h1><img src="assets/images/0869c77c6db4259d.png" alt="好日子往前走" width="1949" height="351"></h1>
+    <div class="badges">
+      <div class="badge badge-year"><img src="assets/icons/calendar.png" alt=""><span class="badge-copy">当前年份 <strong id="year">1984</strong></span></div>
+      <div class="badge badge-coins"><img src="assets/icons/coin.png" alt=""><span class="badge-copy">存款 <strong id="coins">500</strong><span class="money-unit">元</span></span></div>
+    </div>
+  </header>
+  <main>
+    <div class="board-scroll" id="board-scroll">
+      <section class="board" aria-label="家电棋盘">
+        <div class="room">
+          <img id="room-image" src="assets/images/3938ff334c34078b.jpg" alt="当前年代的客厅" width="2048" height="1152" fetchpriority="high">
+          <button class="room-retry" id="room-retry" data-click-sound type="button" hidden>重新加载</button>
+        </div>
+        <div class="tiles" id="tiles" role="group" aria-label="顺时针路线"></div>
+        <div class="arrows" id="arrows" aria-hidden="true"></div>
+      </section>
+    </div>
+    <footer class="controls">
+      <div class="secondary-controls">
+        <button class="secondary" type="button" id="inventory" data-click-sound><img src="assets/icons/tv.png" alt="">家电清单</button>
+        <button class="secondary" type="button" id="journal" data-click-sound><img src="assets/icons/book.png" alt="">生活记录</button>
+        <button class="rewind-button" id="exit-rewind" type="button" hidden>退出回溯</button>
+      </div>
+      <button class="roll" id="roll" type="button"><img src="assets/icons/dice.png" alt=""><span>掷骰子</span></button>
+      <button class="settings-button" id="settings-open" type="button" aria-haspopup="dialog" data-click-sound>设置</button>
+      <p class="note"><span id="lap-number">第 1 圈</span> · 玩法示意 · 存款为游戏数值</p>
+    </footer>
+    <p class="sr-only" role="status" id="status"></p>
+  </main>
+  <dialog class="panel audio-settings" id="audio-settings" aria-labelledby="settings-title">
+    <div class="panel-head">
+      <h2 id="settings-title">设置</h2>
+      <form method="dialog">
+        <button class="panel-close" type="submit" aria-label="关闭设置" data-click-sound>×</button>
+      </form>
+    </div>
+    <div class="settings-sliders">
+      <label for="sfx-volume">音效 <output for="sfx-volume" id="sfx-value">100%</output></label>
+      <input id="sfx-volume" type="range" min="0" max="100" value="100" autofocus>
+      <label for="music-volume">背景音乐 <output for="music-volume" id="music-value">24%</output></label>
+      <input id="music-volume" type="range" min="0" max="100" value="24">
+    </div>
+  </dialog>
+  <audio id="background-music" preload="none" loop></audio>
+  <dialog class="panel" id="panel" aria-labelledby="panel-title">
+    <div class="panel-head"><h2 id="panel-title"></h2><button class="panel-close" type="button" data-click-sound data-close aria-label="关闭">×</button></div>
+    <div class="panel-content" id="panel-content"></div>
+    <div class="panel-actions" id="panel-actions"></div>
+  </dialog>
+<dialog class="story-dialog" id="story-dialog" data-kind="chance"
+        aria-labelledby="story-title" aria-describedby="story-page">
+  <div class="story-card">
+    <div class="story-copy">
+      <h2 id="story-title">机会</h2>
+      <div class="story-body" id="story-body">
+        <div class="story-page" id="story-page"></div>
+        <div class="story-page story-measure" id="story-measure" aria-hidden="true"></div>
+      </div>
+      <nav class="story-controls" aria-label="翻页">
+        <span class="story-page-count" id="story-page-count" aria-live="polite" hidden></span>
+        <button class="story-page-arrow story-page-back" id="story-page-back" type="button" aria-label="上一页" hidden></button>
+        <button class="story-page-arrow story-page-forward" id="story-page-forward" type="button" aria-label="下一页" hidden></button>
+        <button class="story-next" type="button" data-story-dismiss data-click-sound hidden>继续游戏</button>
+      </nav>
+    </div>
+    <figure class="story-art" aria-hidden="true">
+      <img id="story-icon" alt="" decoding="async">
+    </figure>
+    <button class="story-close" type="button" data-story-dismiss aria-label="关闭">×</button>
+  </div>
+</dialog>
+
+  <dialog class="shop-dialog" id="shop-dialog" aria-labelledby="shop-title">
+    <div class="shop-frame">
+      <header class="shop-head">
+        <h2 id="shop-title">商店</h2>
+        <div class="shop-meta">
+          <span class="shop-balance"><img src="assets/icons/coin.png" alt=""><span class="badge-copy">存款 <strong id="shop-coins"></strong></span></span>
+          <span class="shop-progress" id="shop-progress"></span>
+        </div>
+        <button class="shop-close" type="button" id="shop-close" data-click-sound aria-label="关闭商店" hidden>×</button>
+      </header>
+      <div class="shop-awning" aria-hidden="true"></div>
+      <div class="shop-body">
+        <p class="shop-entry-hint" id="shop-entry-hint" role="status" hidden>看完所有广告才可以完成购置哦～</p>
+        <div class="shop-products" id="shop-products"></div>
+        <p class="shop-error" id="shop-error" role="alert" hidden></p>
+      </div>
+      <div id="shop-confetti" class="shop-confetti" aria-hidden="true" hidden></div>
+      <div class="shop-success" id="shop-success" role="status"></div>
+    </div>
+  </dialog>
+  <dialog class="shop-dialog shop-ad" id="shop-ad" aria-labelledby="shop-ad-title">
+    <header class="shop-head">
+      <h2 id="shop-ad-title"></h2>
+      <button class="shop-close ad-exit" type="button" id="ad-exit" data-click-sound>关闭广告</button>
+    </header>
+    <div class="shop-ad-body">
+      <div class="shop-ad-screen" id="shop-ad-screen"></div>
+      <div class="shop-ad-controls">
+        <button type="button" id="shop-ad-play" data-click-sound autofocus>播放</button>
+        <progress id="shop-ad-progress" max="1" value="0" aria-label="广告播放进度"></progress>
+        <span id="shop-ad-status" role="status"></span>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="home-video-dialog" id="home-video" aria-label="家的故事">
+    <video id="story-video-player" playsinline disablepictureinpicture disableremoteplayback preload="metadata" hidden></video>
+    <p class="home-video-status" id="story-video-status" role="status" tabindex="-1" hidden></p>
+    <input class="home-video-progress" id="story-video-progress" type="range" aria-label="视频播放进度" min="0" max="1" step="any" value="0" hidden>
+    <section class="story-completion" id="story-completion" hidden>
+      <h2>感谢体验，相信你已经找到关于幸福的答案！</h2>
+      <div class="story-completion-actions">
+        <button id="story-restart" type="button">重新体验</button>
+      </div>
+    </section>
+  </dialog>
+  <div class="lap-transition-shade" id="lap-transition-shade" aria-hidden="true" hidden></div>
+  <dialog class="lap-transition" id="lap-transition" aria-labelledby="lap-transition-title">
+    <h2 id="lap-transition-title"></h2>
+  </dialog>
+
+  <div class="dice-stage" id="dice-stage" hidden aria-hidden="true">
+    <div class="dice-theater">
+      <div class="dice-cube" id="dice-cube"></div>
+      <p class="dice-result" id="dice-result"></p>
+    </div>
+  </div>
+<script defer src="src/game.js"></script>
+</body>
+</html>

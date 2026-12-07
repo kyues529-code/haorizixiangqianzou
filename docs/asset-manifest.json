@@ -1,0 +1,350 @@
+[
+  {
+    "path": "assets/icons/home.png",
+    "mime": "image/png",
+    "bytes": 95853,
+    "sha256": "d393915d3c39032a2a67cd68304fc45e874fe6f77aef94d970674d7c0835e2e9"
+  },
+  {
+    "path": "assets/images/7916b342200ed734.png",
+    "mime": "image/png",
+    "bytes": 18022,
+    "sha256": "7916b342200ed7344f5163d7f5a24c594c05afa59ff8a0688693b3684c4fc590"
+  },
+  {
+    "path": "assets/images/9aaf0d0766040d98.png",
+    "mime": "image/png",
+    "bytes": 16324,
+    "sha256": "9aaf0d0766040d987fb5741facea612d15254d40d6424c0972171bcd2de783ec"
+  },
+  {
+    "path": "assets/images/0869c77c6db4259d.png",
+    "mime": "image/png",
+    "bytes": 441323,
+    "sha256": "0869c77c6db4259d8aee97b9d0afcff4cd91f9e979edc0b92a14df8a7234093e"
+  },
+  {
+    "path": "assets/icons/calendar.png",
+    "mime": "image/png",
+    "bytes": 105973,
+    "sha256": "0811a03c135d7be461ea9b86fd1eb31420c8b34c0933c8473b42324b478476ae"
+  },
+  {
+    "path": "assets/icons/coin.png",
+    "mime": "image/png",
+    "bytes": 81006,
+    "sha256": "1cc27b8031e73c2e3ce4535d3e01f13747f04eca27e71c82029cbf92af8af127"
+  },
+  {
+    "path": "assets/images/3938ff334c34078b.jpg",
+    "mime": "image/jpeg",
+    "bytes": 593426,
+    "sha256": "3938ff334c34078b7715e217a393c957560edcf17f7b3fc30fca2224af72ecd6"
+  },
+  {
+    "path": "assets/icons/tv.png",
+    "mime": "image/png",
+    "bytes": 139645,
+    "sha256": "850e14ab282cab9e06a9e4d895b4ce67fa9c8777e6ee5459629729708c3cc998"
+  },
+  {
+    "path": "assets/icons/book.png",
+    "mime": "image/png",
+    "bytes": 122762,
+    "sha256": "9827369efbd5d46475d0171c10c57998e46befae91627386268e54e6257255d3"
+  },
+  {
+    "path": "assets/icons/dice.png",
+    "mime": "image/png",
+    "bytes": 91817,
+    "sha256": "3919f48279f246c93ab45ac67e38b7e5858178d2d5870d728e9c679f4a4a7fb2"
+  },
+  {
+    "path": "assets/shop/huanyu-tv.png",
+    "mime": "image/png",
+    "bytes": 152050,
+    "sha256": "7e55268efc36c6ff011ac03d6ba8fad8c1d9f6151219ed6520906c4daa2741ed"
+  },
+  {
+    "path": "assets/shop/huanyu-tv-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 6225740,
+    "sha256": "f03da8724a2e084135f0473d0f17c5231e4d09e81a378c321e79753004401561"
+  },
+  {
+    "path": "assets/shop/chunlei-radio.png",
+    "mime": "image/png",
+    "bytes": 79777,
+    "sha256": "e34505efc3472cb1f4a7b2e962dfe648895b1b39c37cfd2a695097e459470835"
+  },
+  {
+    "path": "assets/shop/chunlei-radio-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 3372014,
+    "sha256": "378eda0783a0d8791e2457b417b71b11f734539dd4eb8e42df70d2665d923e57"
+  },
+  {
+    "path": "assets/shop/tcl-fridge.png",
+    "mime": "image/png",
+    "bytes": 123333,
+    "sha256": "b3e3ab6a2ddb89669753102ba3628521a1232fbe966ce28aa92ead637cac5474"
+  },
+  {
+    "path": "assets/shop/tcl-fridge-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 14140460,
+    "sha256": "22af056c0d89398fa5fcc6919a21835110e2b2673cd4eb9a693831940a8b93d0"
+  },
+  {
+    "path": "assets/shop/little-swan-washer.png",
+    "mime": "image/png",
+    "bytes": 167958,
+    "sha256": "012772b51dc030d1c69bcc163b41a878b68f07d5c95869b185d23db595af2f0d"
+  },
+  {
+    "path": "assets/shop/little-swan-washer-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 1818620,
+    "sha256": "a6cedd1c68b29ecaa9c378bf0b528f4486fe688987fd741c00c8acf16e116469"
+  },
+  {
+    "path": "assets/shop/midea-ac.png",
+    "mime": "image/png",
+    "bytes": 71841,
+    "sha256": "6f1832eed9246160ce4d1b78789d9ac24ec634eba36e3890c4ecd896a35b4563"
+  },
+  {
+    "path": "assets/shop/midea-ac-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 17781325,
+    "sha256": "45a90fca4b0f1be43c1eaf22d406e1329adf70224648f987410ac0cafaf5439e"
+  },
+  {
+    "path": "assets/shop/tcl-x5-tv.png",
+    "mime": "image/png",
+    "bytes": 183864,
+    "sha256": "248392117dd612c148bd319519a0b5f933dade7d5485df2abd41cb3e839253c1"
+  },
+  {
+    "path": "assets/shop/tcl-x5-tv-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 1714879,
+    "sha256": "0d0b2047d59ffb5c48385e06023f613893ce03fa9902fd1936a900d2558c112f"
+  },
+  {
+    "path": "assets/shop/peony-tv.png",
+    "mime": "image/png",
+    "bytes": 279017,
+    "sha256": "ca2c3e137a3bc50f3606fa7064b9fa55bf86ffc04bccf85744aff49c2f66942f"
+  },
+  {
+    "path": "assets/shop/peony-tv-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 1682984,
+    "sha256": "02bcdbb93970c5edf46a1cd40b13febaa5fdf92fcf25966319511b2079f524ab"
+  },
+  {
+    "path": "assets/shop/weili-washer.png",
+    "mime": "image/png",
+    "bytes": 252887,
+    "sha256": "d3beb36d2ec150d4a805b153c0ae8cfe3d77df58f777d26e5287b46776057d4d"
+  },
+  {
+    "path": "assets/shop/weili-washer-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 3315660,
+    "sha256": "13f93ce0c727d68d98ba6c2efe5cbc4876f6ad9f00cfdc9f2bd3321dda5d54b8"
+  },
+  {
+    "path": "assets/shop/ronshen-fridge.png",
+    "mime": "image/png",
+    "bytes": 101574,
+    "sha256": "68343d011ce56c8219486b548a7c400fa2671dcd540a39294531fc39414fdf93"
+  },
+  {
+    "path": "assets/shop/ronshen-fridge-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 3530992,
+    "sha256": "9141b756b35dd9f30854267c76e25c5c97294f6da9167ecfa121d1324a519910"
+  },
+  {
+    "path": "assets/shop/gree-ac.png",
+    "mime": "image/png",
+    "bytes": 76517,
+    "sha256": "b9573fd1d3268b317bc7df2755e1737e09c1e37c165a2fe6444d956c5633aa79"
+  },
+  {
+    "path": "assets/shop/gree-ac-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 1656569,
+    "sha256": "3c63d549ec24c916a13c6b39d1dc69d22344210f832092266c7a1d9313a7de27"
+  },
+  {
+    "path": "assets/shop/bbk-dvd.png",
+    "mime": "image/png",
+    "bytes": 111623,
+    "sha256": "e7fb1674ee419f2aa90fe9c7b2ba79533a98ee0a5c64b37de501fbd860114099"
+  },
+  {
+    "path": "assets/shop/bbk-dvd-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 12084240,
+    "sha256": "683a64587f17975c0720d2749a86373bbd40570ee8dd5049dc888139e18f8d47"
+  },
+  {
+    "path": "assets/shop/hisense-tv.png",
+    "mime": "image/png",
+    "bytes": 209304,
+    "sha256": "2eb1f0485e5e51f160f9e84af65238b90a5f0823e63d7c75aba099a43cbba0af"
+  },
+  {
+    "path": "assets/shop/hisense-tv-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 921210,
+    "sha256": "4b0860c61eb062ae02f59a6bb9acb6d6d5c3092b05110b852456ef86c6adde54"
+  },
+  {
+    "path": "assets/shop/haier-french-fridge.png",
+    "mime": "image/png",
+    "bytes": 159577,
+    "sha256": "4cdb737cee9ffdbdcec0ba7c0ece78f4e05501166540acf02800283beb39e9d9"
+  },
+  {
+    "path": "assets/shop/haier-french-fridge-demo.mp4",
+    "mime": "video/mp4",
+    "bytes": 2105265,
+    "sha256": "467f3bd79201fc70c25ef97a530d1e71fdf55c4f9a13c273125e5016bdcc9153"
+  },
+  {
+    "path": "assets/music/era-1984.wav",
+    "mime": "audio/wav",
+    "bytes": 1960896,
+    "sha256": "9f83c6ba069a9f91a75614625bbbe87d84ee82ddee3be4f355548b6ad3b064ce"
+  },
+  {
+    "path": "assets/music/era-1999.wav",
+    "mime": "audio/wav",
+    "bytes": 1562076,
+    "sha256": "32217a39404e0888216cca20551fc9d67d8fecc56656b24b34f7a8ce0a0259af"
+  },
+  {
+    "path": "assets/music/era-2012.wav",
+    "mime": "audio/wav",
+    "bytes": 1645760,
+    "sha256": "be4bb94b164d2835ec7e16bbffa44c5b1a09ee90c89d13f76744278a2c67f25a"
+  },
+  {
+    "path": "assets/sfx/page-turn.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 37915,
+    "sha256": "d70b9f79227fb85bb5ef09e278dc7d8f1493c4d25a0d207d5c060b82aa808ec2"
+  },
+  {
+    "path": "assets/sfx/next-lap.wav",
+    "mime": "audio/wav",
+    "bytes": 760740,
+    "sha256": "32893b3aecfd4bf7fb74d048fe30ab6c0b41a17acc9775a4ab3567dcbf7e316e"
+  },
+  {
+    "path": "assets/icons/arrow.png",
+    "mime": "image/png",
+    "bytes": 54270,
+    "sha256": "ad4526bd570cb00ae8ee5bf1d6b38f0491dc0e2fddd0a54cc4bd9345a0a81920"
+  },
+  {
+    "path": "assets/icons/chance.png",
+    "mime": "image/png",
+    "bytes": 93213,
+    "sha256": "544322382dc2e63901b42837b724642e650cde10dd5e195e354aa3725653f06e"
+  },
+  {
+    "path": "assets/icons/event.png",
+    "mime": "image/png",
+    "bytes": 88281,
+    "sha256": "71eaabb8a9ff0bf33649c06f7ff72457953019712dbf978895b85f493a8c1334"
+  },
+  {
+    "path": "assets/icons/lock.png",
+    "mime": "image/png",
+    "bytes": 75405,
+    "sha256": "d963f9e4c6bef047a9c80bdbe1a39574e5f99cd74d190f3ff1bdcf3290ee1825"
+  },
+  {
+    "path": "assets/icons/player-pawn.png",
+    "mime": "image/png",
+    "bytes": 59722,
+    "sha256": "c6d715b2b944e22f80a0a766d3b111fe9ce24b6c3a5bcdb1d6912f113a973d79"
+  },
+  {
+    "path": "assets/icons/shop.png",
+    "mime": "image/png",
+    "bytes": 96416,
+    "sha256": "f0e902aeff3529727dc9b357e9ada7447785c57e2bf14243dd8b0392cc4da288"
+  },
+  {
+    "path": "assets/icons/start-finish.png",
+    "mime": "image/png",
+    "bytes": 86966,
+    "sha256": "60712bc04d4732703a7ee84f9fb744648abd8bff4bc2b4cea317210d5d571e4f"
+  },
+  {
+    "path": "assets/sfx/ad-watched.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 13792,
+    "sha256": "a9129ee8876c60f74e3dd17f1c68c31bb56f41f844ab40c9041799eed449c599"
+  },
+  {
+    "path": "assets/sfx/chance-continue.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 35108,
+    "sha256": "0e2867b340680619862fbdbd21c00b552a0a40a438b32bbabad8467d4e374723"
+  },
+  {
+    "path": "assets/sfx/click.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 960,
+    "sha256": "9cd983457ca1fa4dc7511be5979605a7eaf05414e7cad8d6f23c1ae89c0e0f67"
+  },
+  {
+    "path": "assets/sfx/dice-result.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 31680,
+    "sha256": "aa484481ae35f1cc911cf1196720f0ea7b16fdadb0cd5947000a8bda464f5a17"
+  },
+  {
+    "path": "assets/sfx/pawn-land.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 4432,
+    "sha256": "25847f37ac98ce3592e6c08e7e0fcb633bba19b4f8282897aabfe1c8c26d10a8"
+  },
+  {
+    "path": "assets/sfx/purchase-complete.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 20480,
+    "sha256": "bb2fa5a287ac238e10b7b2fa7ef9d275b3004026de0c12be890338d15496bdef"
+  },
+  {
+    "path": "assets/sfx/roll.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 59858,
+    "sha256": "d694a9da9e9655fa55afdc0274695330d7bb33d06807844542b5ae7657945383"
+  },
+  {
+    "path": "assets/images/8649e01537c4cfd2.png",
+    "mime": "image/png",
+    "bytes": 1926974,
+    "sha256": "8649e01537c4cfd2e0ec0589c06bcfda7ef6f9fcaf03ec3d9fd2dc27baa9610b"
+  },
+  {
+    "path": "assets/images/1189e9e16793cdcf.png",
+    "mime": "image/png",
+    "bytes": 1366621,
+    "sha256": "1189e9e16793cdcfb7498ed9472701ba4fbd2b71c807f17c8484a1a681e8d30d"
+  },
+  {
+    "path": "assets/video/cb3f0fc7027cd00a.mp4",
+    "mime": "video/mp4",
+    "bytes": 1120205,
+    "sha256": "cb3f0fc7027cd00ac8a5d7eb37a66050d8953396f4798b38763e96ce9fb846bd"
+  }
+]
